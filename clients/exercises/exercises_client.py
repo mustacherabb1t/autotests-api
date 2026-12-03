@@ -60,21 +60,19 @@ class ExercisesClient(APIClient):
         """
         return self.post("/api/v1/exercises", json=request)
 
-
     def update_exercise_api(self, exercise_id: str, request: UpdateExercisesRequestDict) -> Response:
         """ 
         Метод обновления данных задания.
         :param exercise_id: Идентификатор задания.
         :param request: Словарь с title, maxScore, minScore, orderIndex,
-         description, estimatedTime
+         description, estimatedTime.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.patch(f"/api/v1/exercises/{exercise_id}", json=request)
 
-
     def delete_exercise_api(self, exercise_id: str) -> Response:
         """
-        Удаление задания.
+        Метод удаления задания.
         :param exercise_id: Идентификатор задания.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
