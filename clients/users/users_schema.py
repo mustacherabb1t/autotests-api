@@ -9,8 +9,8 @@ class UserSchema(BaseModel):
     id: str
     email: EmailStr
     last_name: str = Field(alias="lastName")
-    first_name: str = Field(alias="lastName")
-    middleName: str = Field(alias="lastName")
+    first_name: str = Field(alias="firstName")
+    middle_name: str = Field(alias="middleName")
 
 class CreateUserResponseSchema(BaseModel):
     """
@@ -27,8 +27,8 @@ class CreateUserRequestSchema(BaseModel):
     email: EmailStr
     password: str
     last_name: str = Field(alias="lastName")
-    first_name: str = Field(alias="lastName")
-    middleName: str = Field(alias="lastName")
+    first_name: str = Field(alias="firstName")
+    middle_name: str = Field(alias="middleName")
 
 class UpdateUserRequestSchema(BaseModel):
     """
@@ -38,8 +38,8 @@ class UpdateUserRequestSchema(BaseModel):
 
     email: EmailStr | None
     last_name: str | None = Field(alias="lastName")
-    first_name: str | None = Field(alias="lastName")
-    middleName: str | None = Field(alias="lastName")
+    first_name: str | None = Field(alias="firstName")
+    middle_name: str | None = Field(alias="middleName")
 
 class UpdateUserResponseSchema(BaseModel):
     """
