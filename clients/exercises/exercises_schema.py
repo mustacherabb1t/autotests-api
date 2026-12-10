@@ -5,6 +5,8 @@ class ExerciseSchema(BaseModel):
     """
     Описание структуры задания.
     """
+    ConfigDict(populate_by_name=True)
+
     id: str
     title: str
     course_id: str = Field(alias='courseId')
@@ -18,6 +20,8 @@ class GetExercisesQuerySchema(BaseModel):
     """
     Описание структуры запроса на получение списка заданий.
     """
+    ConfigDict(populate_by_name=True)
+
     course_id: str = Field(alias='courseId')
 
 class GetExercisesResponseSchema(BaseModel):
@@ -55,6 +59,8 @@ class UpdateExerciseRequestSchema(BaseModel):
     """
     Описание структуры на обновление задания.
     """
+    ConfigDict(populate_by_name=True)
+
     title: str | None
     max_score: int | None = Field(alias='maxScore')
     min_score: int | None = Field(alias='minScore')
