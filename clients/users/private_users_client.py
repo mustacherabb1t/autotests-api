@@ -43,7 +43,7 @@ class PrivateUsersClient(APIClient):
         return self.delete(f"/api/v1/users/{user_id}")
 
     def get_user(self, user_id: str) -> GetUserResponseSchema:
-        response = self.get_user_api()
+        response = self.get_user_api(user_id)
         return GetUserResponseSchema.model_validate_json(response.text)
 
 def get_private_users_client(user: AuthenticationUserSchema) -> PrivateUsersClient:
