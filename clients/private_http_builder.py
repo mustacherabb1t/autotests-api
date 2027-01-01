@@ -1,15 +1,15 @@
 from httpx import Client
 from pydantic import BaseModel, EmailStr
-
+from functools import lru_cache
 from clients.authentication.authentication_client import get_authentication_client
 from clients.authentication.authentication_client import LoginRequestSchema
 
 
-class AuthenticationUserSchema(BaseModel):  # Структура данных пользователя для авторизации
+class AuthenticationUserSchema(BaseModel, frozen=True):  # Структура данных пользователя для авторизации
     email: EmailStr
     password: str
 
-
+@lru_cache(maxsize=None)
 # Создаем private builder
 def get_private_http_client(user: AuthenticationUserSchema) -> Client:
     """
